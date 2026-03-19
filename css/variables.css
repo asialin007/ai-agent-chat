@@ -1,0 +1,106 @@
+/* ===================================
+   CSS Variables - 设计系统变量
+   =================================== */
+
+:root {
+  /* ===================================
+      颜色系统
+   =================================== */
+
+  /* 品牌色 */
+  --brand-primary: #5765DE;      /* Brand-6 常规 - 主按钮背景 */
+  --brand-secondary: #BDC3FF;    /* Brand-2 - 发送按钮背景 */
+  --brand-hover: #4A55C7;        /* 品牌色悬停 */
+
+  /* 文字色 */
+  --text-primary: #222222;       /* Text-6 主要内容、大标题 */
+  --text-secondary: #585C64;     /* Text-5 次要内容、大段说明 */
+  --text-hint: #B3B6BC;          /* Text-3 输入提示 */
+  --text-white: #FFFFFF;         /* Text-1 白色 */
+
+  /* 背景色 */
+  --bg-white: #FFFFFF;
+  --bg-page: #F7F8FC;            /* 对话区域背景 */
+  --bg-page-alt: #F7F8FF;        /* 输入区渐变终点 */
+  --bg-hover: rgba(87, 101, 222, 0.05);
+
+  /* 边框色 */
+  --border-default: #EEF0F4;
+  --border-line: #E7E7E7;        /* Line-2 分割线 */
+  --border-focus: #5765DE;       /* 聚焦边框 */
+
+  /* ===================================
+      字体系统
+   =================================== */
+
+  /* 标题字体 */
+  --font-title: "HYYaKuHei", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+
+  /* 正文字体 */
+  --font-body: "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* 字号 */
+  --font-size-sm: 12px;
+  --font-size-base: 14px;        /* 正文 */
+  --font-size-lg: 16px;          /* 小标题 */
+  --font-size-xl: 20px;          /* 大标题 */
+
+  /* 行高 */
+  --line-height-sm: 18px;
+  --line-height-base: 22px;      /* 正文行高 */
+  --line-height-lg: 32px;        /* 大标题行高 */
+
+  /* 字重 */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* ===================================
+      间距系统
+   =================================== */
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  --spacing-3xl: 40px;
+  --spacing-4xl: 48px;
+  --spacing-5xl: 64px;
+  --spacing-6xl: 96px;
+
+  /* ===================================
+      圆角系统
+   =================================== */
+
+  --radius-sm: 12px;             /* 卡片、按钮小 */
+  --radius-md: 16px;             /* 输入框 */
+  --radius-pill: 100px;          /* 圆形按钮 */
+
+  /* ===================================
+      阴影系统
+   =================================== */
+
+  --shadow-sm: 0px 2px 4px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0px 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0px 8px 24px rgba(0, 0, 0, 0.12);
+
+  /* ===================================
+      过渡动画
+   =================================== */
+
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ===================================
+      布局尺寸
+   =================================== */
+
+  --sidebar-width: 288px;
+  --sidebar-width-collapsed: 240px;
+  --header-height: 56px;
+  --input-height: 64px;
+  --input-height-mobile: 56px;
+}

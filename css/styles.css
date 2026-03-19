@@ -1,0 +1,1426 @@
+/* ===================================
+   主样式文件 - AI智能体对话界面
+   =================================== */
+
+/* 导入变量和重置样式 */
+@import url('./variables.css');
+@import url('./reset.css');
+
+/* ===================================
+   全局样式
+   =================================== */
+
+.app-container {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  transition: all var(--transition-base);
+}
+
+/* 侧边栏收起时的布局 */
+@media (min-width: 768px) {
+  .app-container.sidebar-collapsed {
+    grid-template-columns: 0 1fr;
+  }
+}
+
+/* ===================================
+   侧栏样式 (Sidebar)
+   =================================== */
+
+.sidebar {
+  background-color: var(--bg-white);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-right: 1px solid var(--border-default);
+  overflow-y: auto;
+  transition: all var(--transition-base);
+}
+
+/* 侧边栏收起状态（桌面端） */
+@media (min-width: 768px) {
+  .sidebar.collapsed {
+    width: 0;
+    padding: 20px 0;
+    overflow: hidden;
+    border-right: none;
+    opacity: 0;
+  }
+}
+
+/* Logo 区域 */
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sidebar-logo__icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-logo__img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  display: block;
+}
+
+.sidebar-logo__text {
+  font-family: var(--font-title);
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+  line-height: var(--line-height-base);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 新对话按钮 */
+.btn-new-chat {
+  background-color: var(--brand-primary);
+  color: var(--text-white);
+  height: 40px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 5px 16px;
+  width: 100%;
+  transition: background-color var(--transition-fast),
+              transform var(--transition-fast),
+              box-shadow var(--transition-fast);
+  cursor: pointer;
+}
+
+.btn-new-chat:hover {
+  background-color: var(--brand-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-new-chat:active {
+  transform: translateY(0);
+}
+
+.btn-new-chat__icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.btn-new-chat__text {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  white-space: nowrap;
+}
+
+/* 历史问题列表 */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.history-item {
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.history-item:hover {
+  background-color: var(--bg-hover);
+}
+
+.history-item__text {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+
+/* 历史对话项操作图标 */
+.history-item__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-fast),
+              visibility var(--transition-fast);
+  flex-shrink: 0;
+  position: relative;
+  /* 扩大底部区域以覆盖删除气泡 */
+  padding-bottom: 50px;
+  margin-bottom: -50px;
+}
+
+.history-item:hover .history-item__actions,
+.history-item__actions.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.history-item__icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  padding: 4px;
+  transition: background-color var(--transition-fast);
+}
+
+.history-item__icon img {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.history-item__icon:hover {
+  background-color: rgba(34, 34, 34, 0.05);
+}
+
+/* 删除气泡 */
+.delete-popover {
+  position: absolute;
+  top: 22px;
+  right: 0;
+  background-color: var(--bg-white);
+  border-radius: 6px;
+  padding: 6px;
+  box-shadow: 0px 4px 24px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  min-width: 120px;
+}
+
+.delete-option {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.delete-option:hover {
+  background-color: var(--bg-hover);
+}
+
+.delete-option__icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-option__icon img {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.delete-option__text {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: 22px;
+  color: #F6445D;
+  white-space: nowrap;
+}
+
+/* 删除动画 */
+@keyframes slideOutLeft {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+
+/* ===================================
+   对话区域样式 (Chat Area)
+   =================================== */
+
+.chat-area {
+  background-color: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 顶栏 */
+.chat-header {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+
+/* 移动端菜单按钮 - 默认隐藏（桌面端） */
+.mobile-menu-btn {
+  display: none;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.mobile-menu-btn__icon {
+  width: 20px;
+  height: 20px;
+}
+
+.mobile-menu-btn:hover {
+  background-color: var(--bg-hover);
+}
+
+/* 侧边栏切换按钮 - 默认显示（桌面端） */
+.btn-toggle-sidebar {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+  padding: 8px;
+}
+
+.btn-toggle-sidebar:hover {
+  background-color: var(--bg-hover);
+}
+
+.btn-toggle-sidebar__icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  transition: transform var(--transition-fast);
+  display: block;
+}
+
+.btn-toggle-sidebar:hover .btn-toggle-sidebar__icon {
+  transform: scale(1.1);
+}
+
+/* 对话流区域 */
+.chat-flow {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 4px;
+  padding-bottom: 40px; /* 为底部遮罩留出空间 */
+  position: relative;
+}
+
+/* 欢迎语容器 */
+.welcome-container {
+  padding-top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* 欢迎语内容 */
+.welcome-content {
+  padding-left: 20px;
+}
+
+/* 欢迎语副标题 */
+.welcome__subtitle {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--text-secondary);  /* 使用设计系统的次要文本色 */
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+
+/* 消息列表容器 */
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 0;  /* 左右改为 0，让消息气泡直接贴合边缘 */
+  padding-bottom: 60px; /* 为底部遮罩留出空间 */
+  position: relative;
+  z-index: 1;
+}
+
+/* 用户消息气泡 */
+.user-message {
+  display: flex;
+  justify-content: flex-end;
+  animation: slideInUp 0.3s ease-out;
+  position: relative;
+  z-index: 1;
+}
+
+.user-message__bubble {
+  background-color: rgba(189, 195, 255, 0.5);
+  padding: 10px 16px;
+  border-radius: 12px 2px 12px 12px;
+  max-width: 100%;  /* 改为 100%，与输入框宽度一致 */
+  display: inline-block;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 思考过程样式 */
+.thinking-message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  animation: slideInUp 0.3s ease-out;
+  position: relative;
+  z-index: 1;
+}
+
+.thinking-bubble {
+  border: 1px solid var(--border-line);
+  border-radius: 12px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;  /* 改为 100%，与输入框宽度一致 */
+}
+
+.thinking-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thinking-icon img {
+  width: 14px;
+  height: 14px;
+  display: block;
+  animation: rotate 1s linear infinite;
+}
+
+.thinking-text {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+}
+
+/* 渐隐遮罩 */
+.divider {
+  padding: 16px 0;
+}
+
+.divider__line {
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-line);
+}
+
+/* 问题引导区域 */
+.quick-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  padding-left: 20px;
+  width: 100%; /* 确保容器宽度不超出父元素 */
+}
+
+.quick-questions__title {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--text-primary);
+}
+
+.quick-question-card {
+  background-color: var(--bg-white);
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color var(--transition-fast),
+              transform var(--transition-fast);
+  max-width: 100%;
+}
+
+.quick-question-card:hover {
+  background-color: var(--bg-hover);
+  transform: translateX(4px);
+}
+
+.quick-question-card__text {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--text-primary);
+  flex: 1;
+  min-width: 0; /* 允许文本收缩 */
+  white-space: nowrap; /* 默认不换行 */
+}
+
+.quick-question-card__arrow {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+  object-fit: contain;
+}
+
+.quick-question-card:hover .quick-question-card__arrow {
+  transform: translateX(4px);
+}
+
+/* 渐隐遮罩 */
+.fade-mask-top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 40px;
+  pointer-events: none;
+  z-index: 0; /* 确保遮罩在消息下方 */
+  top: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--bg-page) 0%,
+    rgba(247, 248, 252, 0.5) 50%,
+    rgba(247, 248, 252, 0) 100%
+  );
+}
+
+.fade-mask-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -40px;
+  height: 40px;
+  pointer-events: none;
+  z-index: 99;
+  background: linear-gradient(
+    to bottom,
+    rgba(247, 248, 252, 0) 0%,
+    rgba(247, 248, 252, 0.5) 50%,
+    #f7f8fc 100%
+  );
+}
+
+/* ===================================
+   输入区域样式 (Input Area)
+   =================================== */
+
+.input-area {
+  background: linear-gradient(
+    to bottom,
+    rgba(247, 248, 255, 0) 0%,
+    var(--bg-page-alt) 25%,
+    var(--bg-page-alt) 100%
+  );
+  padding: 0 24px 24px;
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  position: relative;
+  z-index: 100; /* 确保输入框在所有元素之上 */
+}
+
+.input-container {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  height: var(--input-height);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 16px;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+}
+
+.input-container:focus-within {
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-md);
+}
+
+.input-wrapper {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-white);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  overflow: hidden;
+}
+
+.chat-input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--text-primary);
+  background: transparent;
+}
+
+/* 移除浏览器默认的 focus outline */
+.chat-input:focus {
+  outline: none;
+}
+
+.chat-input::placeholder {
+  color: var(--text-hint);
+}
+
+/* 发送按钮 */
+.btn-send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn-send__inner {
+  background-color: #E0E0E0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast),
+              transform var(--transition-fast);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* 发送按钮激活状态（有输入内容时） */
+.btn-send:not(:disabled) .btn-send__inner {
+  background-color: var(--brand-primary);
+  cursor: pointer;
+  opacity: 1;
+}
+
+.btn-send:not(:disabled) .btn-send__inner:hover {
+  background-color: var(--brand-hover);
+  transform: scale(1.05);
+}
+
+.btn-send:not(:disabled) .btn-send__inner:active {
+  transform: scale(0.95);
+}
+
+.btn-send__icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  transition: transform var(--transition-base);
+  display: block;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.btn-send:not(:disabled) .btn-send__inner:hover .btn-send__icon {
+  transform: translateX(2px);
+}
+
+.btn-send.sending:not(:disabled) .btn-send__inner:hover .btn-send__icon {
+  transform: rotate(180deg);
+}
+
+/* ===================================
+   移动端抽屉菜单
+   =================================== */
+
+.mobile-menu-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.mobile-menu-overlay.active {
+  display: block;
+  opacity: 1;
+}
+
+.mobile-menu-btn {
+  display: none;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+}
+
+.mobile-menu-btn:hover {
+  background-color: var(--bg-hover);
+}
+
+.mobile-menu-btn__icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* ===================================
+   响应式设计 - 平板端 (768px - 1439px)
+   =================================== */
+
+@media (min-width: 768px) and (max-width: 1439px) {
+  :root {
+    --sidebar-width: 240px;
+  }
+
+  .app-container {
+    grid-template-columns: var(--sidebar-width) 1fr;
+  }
+
+  .sidebar {
+    padding: 20px;
+  }
+
+  .chat-area {
+    padding: 0 20px;
+  }
+
+  .chat-flow {
+    padding: 0 20px;
+  }
+
+  .chat-messages {
+    padding: 20px 0;  /* 左右改为 0，让气泡贴合边缘 */
+  }
+
+  .welcome-container {
+    padding-left: 0;
+  }
+
+  .welcome-content {
+    padding-left: 0;
+  }
+
+  .quick-questions {
+    padding-left: 0;
+  }
+
+  .performance-overview {
+    padding-left: 0;
+  }
+
+  .input-area {
+    padding: 0 20px 20px;
+  }
+}
+
+/* ===================================
+   响应式设计 - 移动端 (< 768px)
+   =================================== */
+
+@media (max-width: 767px) {
+  :root {
+    --input-height: var(--input-height-mobile);
+  }
+
+  .app-container {
+    grid-template-columns: 1fr;
+  }
+
+  /* 侧栏转为抽屉 */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    max-width: 85vw;
+    z-index: 999;
+    transform: translateX(-100%);
+    transition: transform var(--transition-base);
+    border-right: 1px solid var(--border-default);
+  }
+
+  .sidebar.active {
+    transform: translateX(0);
+  }
+
+  /* 移动端菜单按钮 */
+  .chat-header {
+    padding: 0 16px;
+    justify-content: space-between;
+  }
+
+  /* 移动端显示汉堡菜单 */
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  /* 移动端隐藏侧边栏切换按钮 */
+  .btn-toggle-sidebar {
+    display: none;
+  }
+
+  .chat-flow {
+    padding: 0 16px;
+  }
+
+  .chat-messages {
+    padding: 20px 0;  /* 左右改为 0，让气泡贴合边缘 */
+    padding-bottom: 60px;
+  }
+
+  .welcome-container {
+    padding-top: 48px;
+    gap: 24px;
+    padding-left: 0;
+  }
+
+  .welcome-content {
+    padding-left: 0;
+  }
+
+  .quick-questions {
+    padding-left: 0;
+  }
+
+  .performance-overview {
+    padding-left: 0;
+  }
+
+  .input-area {
+    padding: 0 16px 16px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(247, 248, 255, 0) 0%,
+      var(--bg-page-alt) 25%,
+      var(--bg-page-alt) 100%
+    );
+  }
+
+  .chat-flow {
+    padding-bottom: 100px; /* 为底部输入框留出空间 */
+  }
+}
+
+/* ===================================
+   工具类
+   =================================== */
+
+.transition-smooth {
+  transition: all var(--transition-base);
+}
+
+.ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 焦点可见性（无障碍） - 移除默认outline，使用自定义样式 */
+*:focus-visible {
+  outline: none;
+}
+
+/* 为需要焦点可见性的元素添加自定义焦点样式 */
+button:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* 隐藏元素但保留可访问性 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 最后更新: 2025-03-17 23:50 - 强制刷新缓存 */
+
+/* 最后更新: 2025-03-18 00:02 - 修复侧边栏切换按钮位置和 hover 效果 */
+
+/* 最后更新: 2025-03-18 00:08 - 实现发送按钮置灰和输入激活功能 */
+
+/* 最后更新: 2025-03-18 00:12 - 更新发送按钮激活颜色为 #5765DE */
+
+/* 最后更新: 2025-03-18 00:18 - 实现消息发送功能和图标切换 */
+
+/* 最后更新: 2025-03-18 00:25 - 保留欢迎语容器，不隐藏 */
+
+/* 最后更新: 2025-03-18 00:28 - 调整消息列表位置到欢迎语容器下方 */
+
+/* 最后更新: 2025-03-18 00:30 - 修复用户消息气泡圆角，尖角在右上 */
+
+/* 最后更新: 2025-03-18 00:33 - 更新发送按钮发送后图标 */
+
+/* 最后更新: 2025-03-18 00:38 - 发送后按钮图标永久切换，不恢复 */
+
+/* 最后更新: 2025-03-18 00:42 - 发送后禁用输入框 */
+
+/* 最后更新: 2025-03-18 00:43 - 添加输入框禁用样式 */
+
+/* 最后更新: 2025-03-18 00:48 - 修复消息被底部遮罩遮挡的问题 */
+
+/* 最后更新: 2025-03-18 00:50 - 给对话流添加底部内边距 */
+
+/* 最后更新: 2025-03-18 00:55 - 添加 z-index 修复消息气泡遮挡问题 */
+
+/* 最后更新: 2025-03-18 00:58 - 调整遮罩 z-index 确保不会遮挡消息 */
+
+/* 最后更新: 2025-03-18 01:00 - 为消息添加递增 z-index */
+
+/* 最后更新: 2025-03-18 01:05 - 设置输入区域 z-index 为最高优先级 */
+
+/* 最后更新: 2025-03-18 01:10 - 快捷问题卡片响应式自适应 */
+
+/* 最后更新: 2025-03-18 01:12 - 移动端快捷问题卡片自适应 */
+
+/* 最后更新: 2025-03-18 01:14 - 移动端快捷问题卡片响应式换行 */
+
+/* 移动端快捷问题卡片响应式 */
+@media (max-width: 767px) {
+  .quick-question-card {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .quick-question-card__text {
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+}
+
+/* 最后更新: 2025-03-18 01:16 - 优化快捷问题卡片响应式布局 */
+
+/* 最后更新: 2025-03-18 01:20 - 实现历史对话项悬停图标效果 */
+
+/* 最后更新: 2025-03-18 01:25 - 添加历史对话项图标悬停底色效果 */
+
+/* 最后更新: 2025-03-18 01:30 - 实现历史对话删除气泡功能 */
+
+/* 最后更新: 2025-03-18 01:35 - 修复删除气泡点击事件冲突问题 */
+
+/* 最后更新: 2025-03-18 01:40 - 修复删除气泡在hover时消失的问题 */
+
+/* 最后更新: 2025-03-18 01:45 - 修复hover状态不稳定问题，扩大hover区域覆盖删除气泡 */
+
+/* 最后更新: 2025-03-18 01:50 - 调整删除气泡与图标的间距为0 */
+
+/* 最后更新: 2025-03-18 01:55 - 添加!important强制应用margin-top样式，添加CSS版本号 */
+
+/* 最后更新: 2025-03-18 02:00 - 使用top: 22px替代top: 100%修复气泡定位 */
+
+/* 最后更新: 2025-03-18 02:05 - 将所有Figma图标下载到本地，避免7天后过期 */
+/* 最后更新: 2025-03-18 02:10 - 修复图标文件格式，从PNG改为SVG */
+/* 最后更新: 2025-03-18 02:15 - 移除输入框禁用状态的底色填充 */
+/* 最后更新: 2025-03-18 02:20 - 取消输入框禁用态，时刻保持可输入状态 */
+/* 最后更新: 2025-03-18 02:25 - 实现发送按钮三种状态：默认/激活/暂停，添加暂停图标 */
+/* 最后更新: 2025-03-18 02:30 - 取消暂停按钮样式和交互，保持发送按钮两种状态：默认/激活 */
+/* 最后更新: 2025-03-18 02:35 - 实现智能体思考过程显示，用户发送消息后立即显示思考提示 */
+
+/* ===================================
+   删除确认弹窗样式
+   =================================== */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.modal-overlay.active {
+  opacity: 1;
+}
+
+.modal {
+  background-color: var(--bg-white);
+  border-radius: 6px;
+  box-shadow: 0px 4px 24px rgba(0, 0, 0, 0.1);
+  width: 400px;
+  max-width: 90%;
+  transform: scale(0.9);
+  transition: transform var(--transition-base);
+}
+
+.modal-overlay.active .modal {
+  transform: scale(1);
+}
+
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 24px 0;
+  height: 48px;
+}
+
+.modal__title {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.modal__close {
+  width: 14px;
+  height: 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity var(--transition-fast);
+}
+
+.modal__close:hover {
+  opacity: 0.7;
+}
+
+.modal__close img {
+  width: 100%;
+  height: 100%;
+}
+
+.modal__body {
+  padding: 16px 24px;
+}
+
+.modal__text {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.modal__footer {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 8px 24px 16px;
+}
+
+.modal__button {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  padding: 5px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  min-width: 88px;
+  border: 1px solid transparent;
+}
+
+.modal__button--cancel {
+  background-color: var(--bg-white);
+  color: var(--text-primary);
+  border-color: #D3D6DA;
+}
+
+.modal__button--cancel:hover {
+  background-color: var(--bg-hover);
+}
+
+.modal__button--delete {
+  background-color: #F6445D;
+  color: var(--text-white);
+  border-color: #F6445D;
+}
+
+.modal__button--delete:hover {
+  background-color: #E03A50;
+  border-color: #E03A50;
+}
+
+/* 最后更新: 2025-03-18 02:40 - 添加删除确认弹窗功能 */
+
+/* ===================================
+   业绩概览模块样式
+   =================================== */
+
+.performance-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  width: 100%;
+  padding-left: 0;
+}
+
+.performance-overview__intro {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.text-link {
+  color: #5765DE;
+  cursor: pointer;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+/* 数据卡片组 */
+.data-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 0;
+  width: 100%;
+}
+
+.data-card {
+  flex: 1 0 120px;
+  min-width: 120px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background-color: var(--bg-white);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+}
+
+.data-card__label {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-primary);
+  margin: 0;
+  text-align: center;
+  width: 100%;
+}
+
+.data-card__value {
+  display: flex;
+  gap: 2px;
+  align-items: baseline;
+  justify-content: center;
+  width: 100%;
+}
+
+.data-card__number {
+  font-family: 'Avenir', sans-serif;
+  font-weight: 900;
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--text-primary);
+}
+
+.data-card__unit {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--text-primary);
+}
+
+.data-card__trend {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.data-card__trend-label {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-secondary);
+}
+
+.data-card__trend-value {
+  font-family: 'Avenir', sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.data-card__trend-value--up {
+  color: #F85C72;
+}
+
+.data-card__badge {
+  background-color: #E9F9F1;
+  border: 1px solid #B8F2D4;
+  border-radius: 4px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.data-card__badge-text {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #21A663;
+}
+
+/* 待处理问题 */
+.pending-issues {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 8px 0;
+  width: 100%;
+  margin-top: 16px;
+}
+
+.pending-issues__title {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.pending-issues__desc {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* 问题卡片组 */
+.issue-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+
+.issue-card {
+  flex: 0 0 calc(50% - 6px);
+  width: calc(50% - 6px);
+  padding: 14px 32px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.issue-card--urgent {
+  background-color: #FFF0F0;
+  border: 1px solid #FFE0ED;
+}
+
+.issue-card--warning {
+  background-color: #FFF6E3;
+  border: 1px solid #FFE4BA;
+}
+
+.issue-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.issue-card__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.issue-card__title {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  line-height: var(--line-height-base);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.issue-card__desc {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--text-secondary);  /* 使用设计系统的次要文本色 */
+  margin: 0;
+}
+
+.issue-card__action {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-weight: 400;
+  line-height: var(--line-height-base);
+  padding: 5px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+  border: 1px solid transparent;
+}
+
+.issue-card__action--urgent {
+  background-color: #F6445D;
+  color: var(--text-white);
+  border-color: #F6445D;
+}
+
+.issue-card__action--warning {
+  background-color: #FFF6E3;
+  color: #FF7A1A;
+  border-color: #FF7A1A;
+}
+
+.issue-card__action:hover {
+  opacity: 0.9;
+}
+
+/* 移动端响应式 */
+@media (max-width: 767px) {
+  .data-card {
+    flex: 1 0 calc(50% - 4px);
+    min-width: calc(50% - 4px);
+  }
+
+  .issue-card {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+}
+
+/* 中等屏幕响应式 - 小于1170px时待处理卡片一行一个 */
+@media (min-width: 768px) and (max-width: 1169px) {
+  .issue-card {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+}
+
+/* 最后更新: 2025-03-18 03:00 - 添加业绩概览模块 */
+
+/* 最后更新: 2025-03-18 03:10 - 将底部渐隐遮罩固定在输入框上方 */
+
+/* 最后更新: 2025-03-18 03:15 - 调整业绩模块与输入框左对齐 */
+
+/* 最后更新: 2025-03-18 03:20 - 将业绩模块的 padding-left 改为 0 */
+
+/* 最后更新: 2025-03-18 03:25 - 调整去处理按钮样式与设计稿一致 */
+
+/* 最后更新: 2025-03-18 03:30 - 将数据卡片底色改为白色 */
+
+/* 最后更新: 2025-03-18 03:35 - 待处理问题卡片固定布局：桌面端一行2个，移动端一行1个 */
+
+/* 最后更新: 2025-03-18 03:40 - 屏幕宽度小于1170px时待处理卡片一行一个 */
+
+/* 最后更新: 2025-03-18 03:45 - 消息气泡与输入框左右对齐 */
+
+/* 最后更新: 2025-03-18 04:05 - 将消息气泡 max-width 从 70% 改为 100%，与输入框宽度一致 */
+
+/* 最后更新: 2025-03-18 04:08 - 将 .chat-messages 左右 padding 改为 0，让气泡贴合边缘对齐 */
+
+/* 最后更新: 2025-03-18 04:10 - 修正 .issue-card__desc 颜色，使用设计系统的 --text-secondary */
+
+/* 最后更新: 2025-03-18 04:30 - 优化 hover 效果延迟，将 transition 从 300ms 降至 150ms */

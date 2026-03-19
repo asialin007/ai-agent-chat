@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI生意管家 - 智能生意诊断助手">
+  <title>AI生意管家 - 智能对话</title>
+  <link rel="stylesheet" href="./css/styles.css?v=1.68">
+</head>
+<body>
+  <div class="app-container">
+    <!-- 移动端遮罩 -->
+    <div class="mobile-menu-overlay" id="menuOverlay"></div>
+
+    <!-- 侧栏 -->
+    <aside class="sidebar" id="sidebar">
+      <!-- Logo 区域 -->
+      <div class="sidebar-logo">
+        <div class="sidebar-logo__icon">
+          <img src="./assets/icons/logo.svg" alt="AI生意管家Logo" class="sidebar-logo__img">
+        </div>
+        <span class="sidebar-logo__text">AI生意管家</span>
+      </div>
+
+      <!-- 新对话按钮 -->
+      <button class="btn-new-chat" aria-label="新建对话">
+        <svg class="btn-new-chat__icon" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7 1V13M1 7H13" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="btn-new-chat__text">新对话</span>
+      </button>
+
+      <!-- 历史问题列表 -->
+      <div class="history-list">
+        <div class="history-item" tabindex="0" role="button">
+          <span class="history-item__text">曝光流量和曝光 UV 的区别是什么？</span>
+          <div class="history-item__actions">
+            <div class="history-item__icon" data-history-id="1">
+              <img src="./assets/icons/more-icon.svg" alt="更多">
+            </div>
+            <!-- 删除气泡 -->
+            <div class="delete-popover" style="display: none;">
+              <div class="delete-option">
+                <div class="delete-option__icon">
+                  <img src="./assets/icons/delete-icon.svg" alt="">
+                </div>
+                <span class="delete-option__text">删除此对话</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="history-item" tabindex="0" role="button">
+          <span class="history-item__text">波司登最近生意怎么样？</span>
+          <div class="history-item__actions">
+            <div class="history-item__icon" data-history-id="2">
+              <img src="./assets/icons/more-icon.svg" alt="更多">
+            </div>
+            <!-- 删除气泡 -->
+            <div class="delete-popover" style="display: none;">
+              <div class="delete-option">
+                <div class="delete-option__icon">
+                  <img src="./assets/icons/delete-icon.svg" alt="">
+                </div>
+                <span class="delete-option__text">删除此对话</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="history-item" tabindex="0" role="button">
+          <span class="history-item__text">过去一周核心SKU的售价与销量情况？</span>
+          <div class="history-item__actions">
+            <div class="history-item__icon" data-history-id="3">
+              <img src="./assets/icons/more-icon.svg" alt="更多">
+            </div>
+            <!-- 删除气泡 -->
+            <div class="delete-popover" style="display: none;">
+              <div class="delete-option">
+                <div class="delete-option__icon">
+                  <img src="./assets/icons/delete-icon.svg" alt="">
+                </div>
+                <span class="delete-option__text">删除此对话</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="history-item" tabindex="0" role="button">
+          <span class="history-item__text">上个月价格达标情况</span>
+          <div class="history-item__actions">
+            <div class="history-item__icon" data-history-id="4">
+              <img src="./assets/icons/more-icon.svg" alt="更多">
+            </div>
+            <!-- 删除气泡 -->
+            <div class="delete-popover" style="display: none;">
+              <div class="delete-option">
+                <div class="delete-option__icon">
+                  <img src="./assets/icons/delete-icon.svg" alt="">
+                </div>
+                <span class="delete-option__text">删除此对话</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 对话区域 -->
+    <main class="chat-area">
+      <!-- 顶栏 -->
+      <header class="chat-header">
+        <button class="mobile-menu-btn" id="menuBtn" aria-label="打开菜单">
+          <svg class="mobile-menu-btn__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 12H21M3 6H21M3 18H21" stroke="#222222" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="btn-toggle-sidebar" id="toggleSidebarBtn" aria-label="切换侧边栏">
+          <img class="btn-toggle-sidebar__icon" src="./assets/icons/toggle-sidebar.svg" alt="切换侧边栏">
+        </button>
+      </header>
+
+      <!-- 对话流 -->
+      <div class="chat-flow">
+        <!-- 顶部渐隐遮罩 -->
+        <div class="fade-mask-top"></div>
+
+        <!-- 欢迎语容器 -->
+        <div class="welcome-container">
+          <div class="welcome-content">
+            <h1 class="welcome__title">有什么工作要处理吗？</h1>
+            <p class="welcome__subtitle">我是你的生意诊断管家，可以帮助解析数据指标、自助取数、生意分析 ~</p>
+          </div>
+
+          <!-- 分割线 -->
+          <div class="divider">
+            <div class="divider__line"></div>
+          </div>
+
+          <!-- 业绩概览模块 -->
+          <div class="performance-overview">
+            <p class="performance-overview__intro">
+              以下是昨日（2月28日）<span class="text-link">「潮流女装 SH4组」</span>业绩情况，整体来看表现不错，其中<span class="text-link">「波司登」</span>销售表现最佳，<span class="text-link">「雪中飞」</span>出现较大下滑，请关注。您也可以<span class="text-link">去设置</span>调整关注的数据。
+            </p>
+
+            <!-- 数据卡片组 -->
+            <div class="data-cards">
+              <div class="data-card">
+                <p class="data-card__label">销售额</p>
+                <div class="data-card__value">
+                  <span class="data-card__number">580.33</span>
+                  <span class="data-card__unit">万</span>
+                </div>
+                <div class="data-card__trend">
+                  <span class="data-card__trend-label">较前日</span>
+                  <span class="data-card__trend-value data-card__trend-value--up">+2.73 %</span>
+                </div>
+              </div>
+
+              <div class="data-card">
+                <p class="data-card__label">客户数</p>
+                <div class="data-card__value">
+                  <span class="data-card__number">2.01</span>
+                  <span class="data-card__unit">万</span>
+                </div>
+                <div class="data-card__trend">
+                  <span class="data-card__trend-label">较前日</span>
+                  <span class="data-card__trend-value data-card__trend-value--up">+2.73 %</span>
+                </div>
+              </div>
+
+              <div class="data-card">
+                <p class="data-card__label">曝光流量</p>
+                <div class="data-card__value">
+                  <span class="data-card__number">3,839.73</span>
+                  <span class="data-card__unit">万</span>
+                </div>
+                <div class="data-card__trend">
+                  <span class="data-card__trend-label">较前日</span>
+                  <span class="data-card__trend-value data-card__trend-value--up">+2.73 %</span>
+                </div>
+              </div>
+
+              <div class="data-card">
+                <p class="data-card__label">价格指数</p>
+                <div class="data-card__value">
+                  <span class="data-card__number">82.3</span>
+                  <span class="data-card__unit">%</span>
+                </div>
+                <div class="data-card__badge">
+                  <span class="data-card__badge-text">已达标</span>
+                </div>
+              </div>
+
+              <div class="data-card">
+                <p class="data-card__label">断货率</p>
+                <div class="data-card__value">
+                  <span class="data-card__number">12.3</span>
+                  <span class="data-card__unit">%</span>
+                </div>
+                <div class="data-card__trend">
+                  <span class="data-card__trend-label">较前日</span>
+                  <span class="data-card__trend-value data-card__trend-value--up">+2.73 %</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 待处理问题 -->
+            <div class="pending-issues">
+              <h2 class="pending-issues__title">待处理问题</h2>
+              <p class="pending-issues__desc">基于全平台数据比对，我筛选出 4 个需立即干预的高优先级问题：</p>
+
+              <div class="issue-cards">
+                <div class="issue-card issue-card--urgent">
+                  <div class="issue-card__content">
+                    <p class="issue-card__title">16个爆款商品断货</p>
+                    <p class="issue-card__desc">将影响销售额，包括女式上衣等3个品类</p>
+                  </div>
+                  <button class="issue-card__action issue-card__action--urgent">去处理</button>
+                </div>
+
+                <div class="issue-card issue-card--urgent">
+                  <div class="issue-card__content">
+                    <p class="issue-card__title">34个商品即将价高管控</p>
+                    <p class="issue-card__desc">外网价高以及内网价高将面临下架预警</p>
+                  </div>
+                  <button class="issue-card__action issue-card__action--urgent">去处理</button>
+                </div>
+
+                <div class="issue-card issue-card--warning">
+                  <div class="issue-card__content">
+                    <p class="issue-card__title">521个外网优质款商品待引进</p>
+                    <p class="issue-card__desc">当前考核期完成引进43.9%，未达标</p>
+                  </div>
+                  <button class="issue-card__action issue-card__action--warning">去处理</button>
+                </div>
+
+                <div class="issue-card issue-card--warning">
+                  <div class="issue-card__content">
+                    <p class="issue-card__title">532个商品即将被管控禁售</p>
+                    <p class="issue-card__desc">将影响销售额 3,749.32/日</p>
+                  </div>
+                  <button class="issue-card__action issue-card__action--warning">去处理</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 问题引导 -->
+          <div class="quick-questions">
+            <p class="quick-questions__title">你可以这样问：</p>
+
+            <div class="quick-question-card" tabindex="0" role="button">
+              <span class="quick-question-card__text">曝光流量和曝光UV的区别是什么</span>
+              <img class="quick-question-card__arrow" src="./assets/icons/arrow-right.svg" alt="">
+            </div>
+
+            <div class="quick-question-card" tabindex="0" role="button">
+              <span class="quick-question-card__text">最近销售好的商品有哪些需要补货了</span>
+              <img class="quick-question-card__arrow" src="./assets/icons/arrow-right.svg" alt="">
+            </div>
+
+            <div class="quick-question-card" tabindex="0" role="button">
+              <span class="quick-question-card__text">看畅平滞/核心商品（小灯塔、AC1、大爆款、TOP款等）分布</span>
+              <img class="quick-question-card__arrow" src="./assets/icons/arrow-right.svg" alt="">
+            </div>
+
+            <div class="quick-question-card" tabindex="0" role="button">
+              <span class="quick-question-card__text">看六高商品的缺断货、价高情况</span>
+              <img class="quick-question-card__arrow" src="./assets/icons/arrow-right.svg" alt="">
+            </div>
+          </div>
+        </div>
+
+        <!-- 消息列表（动态添加） -->
+        <div class="chat-messages" id="chatMessages"></div>
+      </div>
+
+      <!-- 输入区域 -->
+      <div class="input-area">
+        <div class="fade-mask-bottom"></div>
+        <div class="input-container">
+          <div class="input-wrapper">
+            <input
+              type="text"
+              class="chat-input"
+              placeholder="请输入问题"
+              aria-label="输入问题"
+              id="chatInput"
+            >
+          </div>
+          <button class="btn-send" aria-label="发送消息" id="sendBtn" disabled>
+            <div class="btn-send__inner">
+              <img class="btn-send__icon" src="./assets/icons/send-icon-default.svg" alt="发送">
+            </div>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 删除确认弹窗 -->
+  <div id="deleteModal" class="modal-overlay" style="display: none;" role="dialog" aria-labelledby="modalTitle" aria-modal="true">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 id="modalTitle" class="modal__title">删除此对话</h3>
+        <button class="modal__close" aria-label="关闭">
+          <img src="./assets/icons/close-icon.svg" alt="">
+        </button>
+      </div>
+      <div class="modal__body">
+        <p class="modal__text">
+          删除后，这条对话记录将无法找回，其中包含的文件也将一并被删除。若你之前分享过对话，分享链接也将无法查看。
+        </p>
+      </div>
+      <div class="modal__footer">
+        <button class="modal__button modal__button--cancel">取消</button>
+        <button class="modal__button modal__button--delete">确定删除</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===================================
+    // 获取元素
+    // ===================================
+    const sidebar = document.getElementById('sidebar');
+    const menuOverlay = document.getElementById('menuOverlay');
+    const menuBtn = document.getElementById('menuBtn');
+
+    // ===================================
+    // 移动端菜单交互
+    // ===================================
+    function toggleMenu() {
+      sidebar.classList.toggle('active');
+      menuOverlay.classList.toggle('active');
+      document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
+    }
+
+    if (menuBtn) {
+      menuBtn.addEventListener('click', toggleMenu);
+    }
+
+    if (menuOverlay) {
+      menuOverlay.addEventListener('click', toggleMenu);
+    }
+
+    // ===================================
+    // 输入框焦点增强和发送按钮状态
+    // ===================================
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const chatMessages = document.getElementById('chatMessages');
+    const welcomeContainer = document.querySelector('.welcome-container');
+
+    // 监听输入，动态切换发送按钮状态
+    function updateSendButtonState() {
+      if (chatInput.value.trim()) {
+        sendBtn.removeAttribute('disabled');
+      } else {
+        sendBtn.setAttribute('disabled', 'true');
+      }
+    }
+
+    // 创建用户消息气泡
+    function createUserMessage(text, index) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = 'user-message';
+      // 为每条消息设置递增的 z-index
+      messageDiv.style.zIndex = 10 + index;
+
+      const bubbleDiv = document.createElement('div');
+      bubbleDiv.className = 'user-message__bubble';
+
+      const textDiv = document.createElement('div');
+      textDiv.className = 'user-message__text';
+      textDiv.textContent = text;
+
+      bubbleDiv.appendChild(textDiv);
+      messageDiv.appendChild(bubbleDiv);
+
+      return messageDiv;
+    }
+
+    // 创建思考过程消息
+    function createThinkingMessage() {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = 'thinking-message';
+
+      const bubbleDiv = document.createElement('div');
+      bubbleDiv.className = 'thinking-bubble';
+
+      const iconDiv = document.createElement('div');
+      iconDiv.className = 'thinking-icon';
+      const iconImg = document.createElement('img');
+      iconImg.src = './assets/icons/loading-icon.svg';
+      iconImg.alt = '';
+      iconDiv.appendChild(iconImg);
+
+      const textDiv = document.createElement('div');
+      textDiv.className = 'thinking-text';
+      textDiv.textContent = '正在思考中...  大概需要5~6分钟，完成后我将通知你';
+
+      bubbleDiv.appendChild(iconDiv);
+      bubbleDiv.appendChild(textDiv);
+      messageDiv.appendChild(bubbleDiv);
+
+      return messageDiv;
+    }
+
+    // 发送消息
+    function sendMessage() {
+      const text = chatInput.value.trim();
+      if (!text) return;
+
+      // 创建并添加用户消息气泡
+      const messageCount = chatMessages.children.length;
+      const userMessageElement = createUserMessage(text, messageCount);
+      chatMessages.appendChild(userMessageElement);
+
+      // 立即添加思考过程消息
+      const thinkingElement = createThinkingMessage();
+      chatMessages.appendChild(thinkingElement);
+
+      // 滚动到底部
+      const chatFlow = document.querySelector('.chat-flow');
+      chatFlow.scrollTop = chatFlow.scrollHeight;
+
+      // 清空输入框
+      chatInput.value = '';
+      updateSendButtonState();
+
+      console.log('发送消息:', text);
+    }
+
+    // 点击发送按钮
+    sendBtn.addEventListener('click', function() {
+      if (chatInput.value.trim()) {
+        sendMessage();
+      }
+    });
+
+    // 初始化按钮状态
+    updateSendButtonState();
+
+    // 监听输入事件
+    chatInput.addEventListener('input', updateSendButtonState);
+
+    chatInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter' && this.value.trim()) {
+        sendMessage();
+      }
+    });
+
+    // ===================================
+    // 历史问题点击交互
+    // ===================================
+    const historyItems = document.querySelectorAll('.history-item');
+    historyItems.forEach(item => {
+      item.addEventListener('click', function(e) {
+        // 如果点击的是更多图标或删除气泡，不触发历史项点击
+        if (e.target.closest('.history-item__actions')) {
+          return;
+        }
+
+        const text = this.querySelector('.history-item__text').textContent;
+        console.log('选择历史问题:', text);
+        // 不再将内容填入输入框
+      });
+    });
+
+    // ===================================
+    // 快捷问题点击交互
+    // ===================================
+    const quickQuestionCards = document.querySelectorAll('.quick-question-card');
+    quickQuestionCards.forEach(card => {
+      card.addEventListener('click', function() {
+        const text = this.querySelector('.quick-question-card__text').textContent;
+        chatInput.value = text;
+        // 自动发送
+        sendMessage();
+      });
+    });
+
+    // ===================================
+    // 新对话按钮交互
+    // ===================================
+    const newChatBtn = document.querySelector('.btn-new-chat');
+    newChatBtn.addEventListener('click', function() {
+      console.log('创建新对话');
+      // 这里可以添加新对话逻辑
+      chatInput.value = '';
+      chatInput.focus();
+    });
+
+    // ===================================
+    // 侧边栏切换交互（桌面端）
+    // ===================================
+    const toggleSidebarBtn = document.getElementById('toggleSidebarBtn');
+    const appContainer = document.querySelector('.app-container');
+
+    if (toggleSidebarBtn) {
+      // 切换侧边栏显示/隐藏
+      toggleSidebarBtn.addEventListener('click', function() {
+        sidebar.classList.toggle('collapsed');
+        appContainer.classList.toggle('sidebar-collapsed');
+        console.log('切换侧边栏:', sidebar.classList.contains('collapsed') ? '收起' : '展开');
+      });
+    }
+
+    // ===================================
+    // 历史对话删除功能
+    // ===================================
+    const historyIcons = document.querySelectorAll('.history-item__icon');
+    let activePopover = null;
+    let activeActions = null;
+
+    // 弹窗控制变量
+    let deleteTargetItem = null;  // 待删除的历史项
+    const deleteModal = document.getElementById('deleteModal');
+    const modalCloseBtn = deleteModal.querySelector('.modal__close');
+    const cancelBtn = deleteModal.querySelector('.modal__button--cancel');
+    const confirmBtn = deleteModal.querySelector('.modal__button--delete');
+
+    // 点击更多图标显示/隐藏气泡
+    historyIcons.forEach(icon => {
+      icon.addEventListener('click', function(e) {
+        e.preventDefault(); // 阻止默认行为
+        e.stopPropagation(); // 阻止事件冒泡
+
+        const popover = this.nextElementSibling;
+        const actions = this.closest('.history-item__actions');
+        const historyId = this.getAttribute('data-history-id');
+
+        // 关闭其他打开的气泡
+        if (activePopover && activePopover !== popover) {
+          activePopover.style.display = 'none';
+          if (activeActions) {
+            activeActions.classList.remove('active');
+          }
+        }
+
+        // 切换当前气泡显示状态
+        if (popover.style.display === 'none' || !popover.style.display) {
+          popover.style.display = 'block';
+          actions.classList.add('active');
+          activePopover = popover;
+          activeActions = actions;
+          console.log('显示删除选项 - 历史对话 ID:', historyId);
+        } else {
+          popover.style.display = 'none';
+          actions.classList.remove('active');
+          activePopover = null;
+          activeActions = null;
+        }
+      });
+    });
+
+    // 阻止气泡区域的点击事件冒泡
+    const deletePopovers = document.querySelectorAll('.delete-popover');
+    deletePopovers.forEach(popover => {
+      popover.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+      });
+    });
+
+    // 点击删除选项
+    const deleteOptions = document.querySelectorAll('.delete-option');
+    deleteOptions.forEach(option => {
+      option.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const popover = this.closest('.delete-popover');
+        const actions = popover.closest('.history-item__actions');
+        const icon = popover.previousElementSibling;
+        const historyItem = icon.closest('.history-item');
+
+        // 保存待删除的项
+        deleteTargetItem = historyItem;
+
+        // 关闭气泡
+        popover.style.display = 'none';
+        if (actions) {
+          actions.classList.remove('active');
+        }
+        activePopover = null;
+        activeActions = null;
+
+        // 显示确认弹窗
+        showDeleteModal();
+      });
+    });
+
+    // 弹窗显示函数
+    function showDeleteModal() {
+      deleteModal.style.display = 'flex';
+      // 使用 setTimeout 确保动画生效
+      setTimeout(() => {
+        deleteModal.classList.add('active');
+        cancelBtn.focus();  // 聚焦到取消按钮
+      }, 10);
+    }
+
+    // 弹窗隐藏函数
+    function hideDeleteModal() {
+      deleteModal.classList.remove('active');
+      setTimeout(() => {
+        deleteModal.style.display = 'none';
+        deleteTargetItem = null;
+      }, 300);
+    }
+
+    // 关闭按钮点击
+    modalCloseBtn.addEventListener('click', hideDeleteModal);
+
+    // 取消按钮点击
+    cancelBtn.addEventListener('click', hideDeleteModal);
+
+    // 确定删除按钮点击
+    confirmBtn.addEventListener('click', function() {
+      if (deleteTargetItem) {
+        const historyText = deleteTargetItem.querySelector('.history-item__text').textContent;
+
+        // 执行删除动画
+        deleteTargetItem.style.animation = 'slideOutLeft 0.3s ease-out';
+        setTimeout(() => {
+          deleteTargetItem.remove();
+          deleteTargetItem = null;
+        }, 300);
+      }
+      hideDeleteModal();
+    });
+
+    // 点击遮罩层关闭
+    deleteModal.addEventListener('click', function(e) {
+      if (e.target === deleteModal) {
+        hideDeleteModal();
+      }
+    });
+
+    // ESC 键关闭
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && deleteModal.style.display === 'flex') {
+        hideDeleteModal();
+      }
+    });
+
+    // 点击页面其他地方关闭气泡
+    document.addEventListener('click', function(e) {
+      if (activePopover && !e.target.closest('.history-item__actions')) {
+        activePopover.style.display = 'none';
+        if (activeActions) {
+          activeActions.classList.remove('active');
+        }
+        activePopover = null;
+        activeActions = null;
+      }
+    });
+  </script>
+</body>
+</html>
