@@ -324,6 +324,7 @@
   cursor: pointer;
   transition: background-color var(--transition-fast);
   padding: 8px;
+  position: relative; /* 为 tooltip 定位 */
 }
 
 .btn-toggle-sidebar:hover {
@@ -340,6 +341,46 @@
 
 .btn-toggle-sidebar:hover .btn-toggle-sidebar__icon {
   transform: scale(1.1);
+}
+
+/* Tooltip 提示 */
+.sidebar-tooltip {
+  position: absolute;
+  top: calc(100% + 8px); /* 距离按钮 8px，显示在下方 */
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--bg-white);
+  color: var(--text-primary);
+  padding: 6px 12px;
+  border-radius: 6px;
+  box-shadow: 0px 4px 24px rgba(0, 0, 0, 0.1);
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-fast),
+              visibility var(--transition-fast);
+  z-index: 1000;
+  pointer-events: none; /* 防止 tooltip 影响鼠标事件 */
+}
+
+/* Tooltip 小三角箭头 */
+.sidebar-tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: 100%; /* 改为顶部，箭头向上 */
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-bottom-color: var(--bg-white); /* 箭头颜色改为白色 */
+}
+
+/* Hover 时显示 tooltip */
+.btn-toggle-sidebar:hover .sidebar-tooltip {
+  opacity: 1;
+  visibility: visible;
 }
 
 /* 对话流区域 */
@@ -1424,3 +1465,6 @@ button:focus-visible {
 /* 最后更新: 2025-03-18 04:10 - 修正 .issue-card__desc 颜色，使用设计系统的 --text-secondary */
 
 /* 最后更新: 2025-03-18 04:30 - 优化 hover 效果延迟，将 transition 从 300ms 降至 150ms */
+
+/* 最后更新: 2025-03-20 05:10 - 修改侧边栏 tooltip 为下方显示，使用白色底样式 */
+
